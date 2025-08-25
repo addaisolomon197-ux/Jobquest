@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Job - JobQuest</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-briefcase"></i>
+                <span>JobQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="post_job.html" class="nav-link">Post Job</a></li>
+                <li><a href="index.html#jobs" class="nav-link">Browse Jobs</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="openModal('login')">Login</button>
+                <button class="btn-register" onclick="openModal('register')">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post Job Section -->
+    <section class="post-job-section">
+        <div class="container">
+            <h2>Post Your Job</h2>
+            <p>Fill out the form below to post your job opening to thousands of qualified candidates.</p>
+            
+            <form id="postJobForm" class="post-job-form">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title *</label>
+                    <input type="text" id="jobTitle" name="jobTitle" required placeholder="e.g., Senior Software Engineer">
+                </div>
+                
+                <div class="form-group">
+                    <label for="companyName">Company Name *</label>
+                    <input type="text" id="companyName" name="companyName" required placeholder="e.g., TechCorp Inc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobLocation">Location *</label>
+                    <input type="text" id="jobLocation" name="jobLocation" required placeholder="e.g., San Francisco, CA">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobType">Job Type *</label>
+                    <select id="jobType" name="jobType" required>
+                        <option value="">Select Job Type</option>
+                        <option value="fulltime">Full Time</option>
+                        <option value="parttime">Part Time</option>
+                        <option value="remote">Remote</option>
+                        <option value="contract">Contract</option>
+                        <option value="internship">Internship</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="salaryRange">Salary Range</label>
+                    <input type="text" id="salaryRange" name="salaryRange" placeholder="e.g., $80k - $100k">
+                </div>
+                
+                <div class="form-group">
+                    <label for="jobDescription">Job Description *</label>
+                    <textarea id="jobDescription" name="jobDescription" rows="6" required placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+                </div>
+ 
+                <div class="form-group">
+                    <label for="contactEmail">Contact Email *</label>
+                    <input type="email" id="contactEmail" name="contactEmail" required placeholder="e.g., hr@company.com">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-post">Post Job</button>
+                    <button type="reset" class="btn-reset">Reset Form</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobQuest</h3>
+                    <p>Your gateway to amazing career opportunities</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="post_job.html">Post Job</a></li>
+                        <li><a href="index.html#jobs">Browse Jobs</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JobQuest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Post Job Script -->
+    <script>
+        // Post job form handling
+        document.getElementById('postJobForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const jobData = {
+                id: Date.now(), // Simple ID generation
+                title: formData.get('jobTitle'),
+                company: formData.get('companyName'),
+                location: formData.get('jobLocation'),
+                type: formData.get('jobType'),
+                salary: formData.get('salaryRange'),
+                description: formData.get('jobDescription'),
+                contactEmail: formData.get('contactEmail'),
+                datePosted: new Date().toISOString()
+            };
+            
+            // Save job to localStorage
+            let postedJobs = JSON.parse(localStorage.getItem('postedJobs')) || [];
+            postedJobs.unshift(jobData); // Add to beginning of array
+            localStorage.setItem('postedJobs', JSON.stringify(postedJobs));
+            
+            alert('Job posted successfully! It will appear in the job listings.');
+            this.reset();
+            
+            // Redirect to home page to see the job
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

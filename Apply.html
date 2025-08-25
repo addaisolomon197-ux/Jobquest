@@ -1,0 +1,529 @@
+//<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job - JobQuest</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-briefcase"></i>
+                <span>JobQuest</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#jobs" class="nav-link">Browse Jobs</a></li>
+                <li><a href="post_job.html" class="nav-link">Post Job</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login" onclick="openModal('login')">Login</button>
+                <button class="btn-register" onclick="openModal('register')">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Application Section -->
+    <section class="application-section">
+        <div class="container">
+            <h2>Apply for Position</h2>
+            <p id="jobDetails">Complete your application below</p>
+            
+            <form id="jobApplicationForm" class="application-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Current Location *</label>
+                        <input type="text" id="location" name="location" required placeholder="City, State">
+                    </div>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="form-section">
+                    <h3>Professional Information</h3>
+                    <div class="form-group">
+                        <label for="experience">Years of Experience *</label>
+                        <select id="experience" name="experience" required>
+                            <option value="">Select Experience</option>
+                            <option value="0-1">0-1 years</option>
+                            <option value="1-3">1-3 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="5-7">5-7 years</option>
+                            <option value="7-10">7-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currentRole">Current/Last Role</label>
+                        <input type="text" id="currentRole" name="currentRole" placeholder="e.g., Software Engineer">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currentCompany">Current/Last Company</label>
+                        <input type="text" id="currentCompany" name="currentCompany">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expectedSalary">Expected Salary Range</label>
+                        <input type="text" id="expectedSalary" name="expectedSalary" placeholder="e.g., $60k - $80k">
+                    </div>
+                </div>
+
+                <!-- Resume Upload -->
+                <div class="form-section">
+                    <h3>Resume & Documents</h3>
+                    <div class="form-group">
+                        <label for="resume">Upload Resume *</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="resume" name="resume" 
+                                   accept=".pdf,.doc,.docx,.txt" required>
+                            <div class="file-upload-info">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop or click to upload</p>
+                                <small>Accepted formats: PDF, DOC, DOCX, TXT (Max 5MB)</small>
+                            </div>
+                        </div>
+                        <div id="resumePreview" class="file-preview" style="display: none;">
+                            <i class="fas fa-file"></i>
+                            <span id="resumeFileName"></span>
+                            <button type="button" onclick="removeResume()" class="remove-file">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="coverLetter">Upload Cover Letter (Optional)</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="coverLetter" name="coverLetter" 
+                                   accept=".pdf,.doc,.docx,.txt">
+                            <div class="file-upload-info">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop or click to upload</p>
+                                <small>Accepted formats: PDF, DOC, DOCX, TXT (Max 5MB)</small>
+                            </div>
+                        </div>
+                        <div id="coverLetterPreview" class="file-preview" style="display: none;">
+                            <i class="fas fa-file"></i>
+                            <span id="coverLetterFileName"></span>
+                            <button type="button" onclick="removeCoverLetter()" class="remove-file">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3>Additional Information</h3>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile URL</label>
+                        <input type="url" id="linkedin" name="linkedin" 
+                               placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="portfolio">Portfolio/Website URL</label>
+                        <input type="url" id="portfolio" name="portfolio" 
+                               placeholder="https://yourportfolio.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availability">Availability *</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select Availability</option>
+                            <option value="immediate">Immediate</option>
+                            <option value="1-week">1 week notice</option>
+                            <option value="2-weeks">2 weeks notice</option>
+                            <option value="1-month">1 month notice</option>
+                            <option value="negotiable">Negotiable</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message to Employer (Optional)</label>
+                        <textarea id="message" name="message" rows="4" 
+                                  placeholder="Tell the employer why you're a great fit for this role..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Terms and Submission -->
+                <div class="form-section">
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the <a href="#" onclick="showTerms()">Terms and Conditions</a> and 
+                            <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span class="btn-text">Submit Application</span>
+                            <span class="btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Submitting...
+                            </span>
+                        </button>
+                        <button type="button" class="btn-save-draft" onclick="saveDraft()">
+                            Save as Draft
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSuccessModal()">&times;</span>
+            <div class="success-content">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2>Application Submitted Successfully!</h2>
+                <p>Your application has been sent to the employer. You will receive a confirmation email shortly.</p>
+                <div class="success-actions">
+                    <button onclick="window.location.href='index.html'" class="btn-primary">
+                        Browse More Jobs
+                    </button>
+                    <button onclick="window.location.href='dashboard.html'" class="btn-secondary">
+                        View My Applications
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JobQuest</h3>
+                    <p>Your gateway to amazing career opportunities</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#jobs">Browse Jobs</a></li>
+                        <li><a href="post_job.html">Post Job</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JobQuest. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Get job details from URL parameters
+        function getJobDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const jobId = urlParams.get('jobId');
+            const jobTitle = urlParams.get('title');
+            const company = urlParams.get('company');
+            
+            if (jobId && jobTitle && company) {
+                document.getElementById('jobDetails').textContent = 
+                    `Applying for ${jobTitle} at ${company}`;
+                
+                // Store job details in hidden fields
+                const jobIdField = document.createElement('input');
+                jobIdField.type = 'hidden';
+                jobIdField.name = 'jobId';
+                jobIdField.value = jobId;
+                document.getElementById('jobApplicationForm').appendChild(jobIdField);
+                
+                const jobTitleField = document.createElement('input');
+                jobTitleField.type = 'hidden';
+                jobTitleField.name = 'jobTitle';
+                jobTitleField.value = jobTitle;
+                document.getElementById('jobApplicationForm').appendChild(jobTitleField);
+                
+                const companyField = document.createElement('input');
+                companyField.type = 'hidden';
+                companyField.name = 'company';
+                companyField.value = company;
+                document.getElementById('jobApplicationForm').appendChild(companyField);
+            }
+        }
+
+        // File upload handling
+        function setupFileUploads() {
+            const resumeInput = document.getElementById('resume');
+            const coverLetterInput = document.getElementById('coverLetter');
+
+            resumeInput.addEventListener('change', function(e) {
+                handleFileUpload(e, 'resume');
+            });
+
+            coverLetterInput.addEventListener('change', function(e) {
+                handleFileUpload(e, 'coverLetter');
+            });
+
+            // Drag and drop functionality
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                document.querySelectorAll('.file-upload-container').forEach(container => {
+                    container.addEventListener(eventName, preventDefaults, false);
+                });
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            document.querySelectorAll('.file-upload-container').forEach(container => {
+                container.addEventListener('drop', handleDrop, false);
+            });
+
+            function handleDrop(e) {
+                const files = e.dataTransfer.files;
+                const input = e.target.querySelector('input[type="file"]');
+                if (input && files.length > 0) {
+                    input.files = files;
+                    const event = new Event('change', { bubbles: true });
+                    input.dispatchEvent(event);
+                }
+            }
+        }
+
+        function handleFileUpload(event, type) {
+            const file = event.target.files[0];
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            const allowedTypes = ['application/pdf', 'application/msword', 
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 
+                                'text/plain'];
+
+            if (file) {
+                if (file.size > maxSize) {
+                    alert('File size must be less than 5MB');
+                    event.target.value = '';
+                    return;
+                }
+
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Please upload only PDF, DOC, DOCX, or TXT files');
+                    event.target.value = '';
+                    return;
+                }
+
+                // Show preview
+                const preview = document.getElementById(type + 'Preview');
+                const fileName = document.getElementById(type + 'FileName');
+                
+                preview.style.display = 'flex';
+                fileName.textContent = file.name;
+            }
+        }
+
+        function removeResume() {
+            document.getElementById('resume').value = '';
+            document.getElementById('resumePreview').style.display = 'none';
+        }
+
+        function removeCoverLetter() {
+            document.getElementById('coverLetter').value = '';
+            document.getElementById('coverLetterPreview').style.display = 'none';
+        }
+
+        // Form submission
+        document.getElementById('jobApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+
+            // Show loading state
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline';
+            submitBtn.disabled = true;
+
+            // Simulate form submission
+            setTimeout(() => {
+                saveApplication();
+                
+                // Reset form and show success
+                this.reset();
+                removeResume();
+                removeCoverLetter();
+                
+                // Hide loading state
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                submitBtn.disabled = false;
+                
+                // Show success modal
+                document.getElementById('successModal').style.display = 'block';
+            }, 2000);
+        });
+
+        function validateForm() {
+            const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'location', 
+                                   'experience', 'availability', 'resume'];
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.classList.add('error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                alert('Please accept the terms and conditions');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function saveApplication() {
+            const formData = new FormData(document.getElementById('jobApplicationForm'));
+            const application = {
+                id: Date.now(),
+                jobId: formData.get('jobId'),
+                jobTitle: formData.get('jobTitle'),
+                company: formData.get('company'),
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                location: formData.get('location'),
+                experience: formData.get('experience'),
+                currentRole: formData.get('currentRole'),
+                currentCompany: formData.get('currentCompany'),
+                expectedSalary: formData.get('expectedSalary'),
+                linkedin: formData.get('linkedin'),
+                portfolio: formData.get('portfolio'),
+                availability: formData.get('availability'),
+                message: formData.get('message'),
+                resumeName: document.getElementById('resumeFileName').textContent,
+                coverLetterName: document.getElementById('coverLetterFileName').textContent,
+                appliedDate: new Date().toISOString(),
+                status: 'submitted'
+            };
+
+            // Save to localStorage
+            const applications = JSON.parse(localStorage.getItem('jobApplications') || '[]');
+            applications.push(application);
+            localStorage.setItem('jobApplications', JSON.stringify(applications));
+        }
+
+        function saveDraft() {
+            const formData = new FormData(document.getElementById('jobApplicationForm'));
+            const draft = {
+                jobId: formData.get('jobId'),
+                jobTitle: formData.get('jobTitle'),
+                company: formData.get('company'),
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                location: formData.get('location'),
+                experience: formData.get('experience'),
+                currentRole: formData.get('currentRole'),
+                currentCompany: formData.get('currentCompany'),
+                expectedSalary: formData.get('expectedSalary'),
+                linkedin: formData.get('linkedin'),
+                portfolio: formData.get('portfolio'),
+                availability: formData.get('availability'),
+                message: formData.get('message'),
+                savedDate: new Date().toISOString()
+            };
+
+            localStorage.setItem('applicationDraft', JSON.stringify(draft));
+            alert('Draft saved successfully!');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Load draft if available
+        function loadDraft() {
+            const draft = JSON.parse(localStorage.getItem('applicationDraft'));
+            if (draft) {
+                Object.keys(draft).forEach(key => {
+                    const field = document.getElementById(key);
+                    if (field && draft[key]) {
+                        field.value = draft[key];
+                    }
+                });
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            getJobDetails();
+            setupFileUploads();
+            loadDraft();
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        function showTerms() {
+            alert('Terms and Conditions: By submitting this application, you agree to allow JobQuest to share your information with the employer.');
+        }
+
+        function showPrivacy() {
+            alert('Privacy Policy: Your information will be used solely for job application purposes and will not be shared with third parties.');
+        }
+    </script>
+</body>
+</html>
+//
